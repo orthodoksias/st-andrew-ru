@@ -147,6 +147,8 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 .art-list .aw{color:var(--muted);font-size:14.5px;margin:0 0 6px}
 .art-list p{margin:0;font-size:15px}
 @media (max-width:700px){.art-list{grid-template-columns:1fr}}
+.art-img{display:block;height:320px;margin:0 0 12px;background:var(--saltire-soft);border-radius:4px;box-shadow:0 0 0 1px var(--gold-hi);overflow:hidden}
+.art-img img{display:block;width:100%;height:100%;object-fit:contain}
 /* золотые акценты */
 :root{--gold-hi:#d9b04a;--gold-soft:#f6ecd3}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gold-soft:#2b2412}}
@@ -198,9 +200,9 @@ a:hover{color:var(--gold)}
 </div>
 <script>
 const UI={
-ru:{backT:"← На главную",title:"Известные изображения и иконы · Андреевские обители России",artH:"Известные изображения и иконы",artSub:"Андрей Первозванный на мозаиках, иконах и картинах: от византийского времени до барокко.",artNote:"Список составлен по доступным справочным источникам и не претендует на полноту. Русские иконы сюда пока не вошли: для них нужны отдельные проверенные данные о датировке и месте хранения. Изображения здесь не приведены; их можно найти по ссылкам.",artL1:"Изображения на Wikimedia Commons ↗",artL2:"Андрей Первозванный в искусстве (Wikipedia, англ.) ↗",artL3:"Гверчино «Святой Андрей, несущий свой крест» (Азбука) ↗"},
-en:{backT:"← Back to the main page",title:"Famous images and icons · Monasteries of St Andrew",artH:"Famous images and icons",artSub:"St Andrew in mosaics, icons and paintings, from the Byzantine period to the Baroque.",artNote:"The list is compiled from available reference sources and is not exhaustive. Russian icons are not included yet: they need separately verified data on dating and location. No images are reproduced here; follow the links to see them.",artL1:"Images on Wikimedia Commons ↗",artL2:"St Andrew in art (Wikipedia) ↗",artL3:"Guercino, “Saint Andrew Carrying His Cross” (Azbyka, in Russian) ↗"},
-el:{backT:"← Πίσω στην κεντρική σελίδα",title:"Γνωστές εικόνες · Μονές του Αγίου Ανδρέα",artH:"Γνωστές εικόνες και απεικονίσεις",artSub:"Ο Άγιος Ανδρέας σε ψηφιδωτά, εικόνες και πίνακες, από τη βυζαντινή περίοδο έως το μπαρόκ.",artNote:"Ο κατάλογος βασίζεται σε διαθέσιμες βιβλιογραφικές πηγές και δεν είναι εξαντλητικός. Οι ρωσικές εικόνες δεν περιλαμβάνονται ακόμη: χρειάζονται επαληθευμένα στοιχεία χρονολόγησης και τόπου φύλαξης. Δεν παρατίθενται εικόνες· δείτε τις μέσω των συνδέσμων.",artL1:"Εικόνες στο Wikimedia Commons ↗",artL2:"Ο Άγιος Ανδρέας στην τέχνη (Wikipedia) ↗",artL3:"Guercino, «Ο Άγιος Ανδρέας φέρνει τον σταυρό του» (Azbyka, ρωσικά) ↗"}
+ru:{backT:"← На главную",title:"Известные изображения и иконы · Андреевские обители России",artH:"Известные изображения и иконы",artSub:"Андрей Первозванный на мозаиках, иконах и картинах: от византийского времени до барокко.",artNote:"Список составлен по доступным справочным источникам и не претендует на полноту. Русские иконы сюда пока не вошли: для них нужны отдельные проверенные данные о датировке и месте хранения. Репродукции приведены в уменьшенном виде; по щелчку открывается увеличенное изображение. Недостающие изображения можно найти по ссылкам.",artL1:"Изображения на Wikimedia Commons ↗",artL2:"Андрей Первозванный в искусстве (Wikipedia, англ.) ↗",artL3:"Гверчино «Святой Андрей, несущий свой крест» (Азбука) ↗"},
+en:{backT:"← Back to the main page",title:"Famous images and icons · Monasteries of St Andrew",artH:"Famous images and icons",artSub:"St Andrew in mosaics, icons and paintings, from the Byzantine period to the Baroque.",artNote:"The list is compiled from available reference sources and is not exhaustive. Russian icons are not included yet: they need separately verified data on dating and location. Reproductions are shown in reduced size; click an image to enlarge it. Missing images can be found via the links.",artL1:"Images on Wikimedia Commons ↗",artL2:"St Andrew in art (Wikipedia) ↗",artL3:"Guercino, “Saint Andrew Carrying His Cross” (Azbyka, in Russian) ↗"},
+el:{backT:"← Πίσω στην κεντρική σελίδα",title:"Γνωστές εικόνες · Μονές του Αγίου Ανδρέα",artH:"Γνωστές εικόνες και απεικονίσεις",artSub:"Ο Άγιος Ανδρέας σε ψηφιδωτά, εικόνες και πίνακες, από τη βυζαντινή περίοδο έως το μπαρόκ.",artNote:"Ο κατάλογος βασίζεται σε διαθέσιμες βιβλιογραφικές πηγές και δεν είναι εξαντλητικός. Οι ρωσικές εικόνες δεν περιλαμβάνονται ακόμη: χρειάζονται επαληθευμένα στοιχεία χρονολόγησης και τόπου φύλαξης. Οι αναπαραγωγές εμφανίζονται σε μειωμένο μέγεθος· πατήστε σε μια εικόνα για μεγέθυνση. Τις εικόνες που λείπουν θα βρείτε μέσω των συνδέσμων.",artL1:"Εικόνες στο Wikimedia Commons ↗",artL2:"Ο Άγιος Ανδρέας στην τέχνη (Wikipedia) ↗",artL3:"Guercino, «Ο Άγιος Ανδρέας φέρνει τον σταυρό του» (Azbyka, ρωσικά) ↗"}
 };
 
 const L=(ru,en,el)=>({ru,en,el});
@@ -217,12 +219,15 @@ const ART=[
 ["1687",L("«Мученичество святого Андрея»","The Martyrdom of Saint Andrew","«Το μαρτύριο του Αγίου Ανδρέα»"),L("Маттиа Прети · церковь св. Андрея, Лука, Мальта","Mattia Preti · Church of St Andrew, Luqa, Malta","Ματία Πρέτι · Ναός Αγίου Ανδρέα, Λούκα, Μάλτα"),L("Образ главного алтаря церкви.","The painting on the church's main altar.","Ο πίνακας του κυρίως ιερού του ναού.")]
 ];
 
+/* файлы изображений, по порядку записей ART; null — изображения пока нет */
+const ARTIMG=["img/art/01-ravenna-mosaic.jpg","img/art/02-masaccio.jpg","img/art/03-rubens.jpg","img/art/04-caravaggio.jpg",null,"img/art/06-poulakis-icon.jpg","img/art/07-guercino.jpg","img/art/08-murillo.jpg","img/art/09-preti.jpg"];
+
 let lang="ru";
 function render(){
   const t=UI[lang];document.documentElement.lang=lang;document.title=t.title;
   document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t[e.dataset.i]});
   document.getElementById("back").href="./#"+lang;
-  document.getElementById("artList").innerHTML=ART.map(([y,n,w,c])=>`<li><div class="ay">${esc(y)}</div><h3>${esc(n[lang])}</h3><p class="aw">${esc(w[lang])}</p><p>${esc(c[lang])}</p></li>`).join("");
+  document.getElementById("artList").innerHTML=ART.map(([y,n,w,c],i)=>`<li>${ARTIMG[i]?`<a class="art-img" href="${ARTIMG[i]}" target="_blank" rel="noopener"><img src="${ARTIMG[i]}" alt="${esc(n[lang]+" — "+w[lang])}" loading="lazy"></a>`:""}<div class="ay">${esc(y)}</div><h3>${esc(n[lang])}</h3><p class="aw">${esc(w[lang])}</p><p>${esc(c[lang])}</p></li>`).join("");
   document.querySelectorAll(".lang").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
 }
 document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;try{localStorage.setItem("andr-lang",lang)}catch(e){}history.replaceState(null,"","#"+lang);render()}));

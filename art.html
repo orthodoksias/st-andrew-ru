@@ -149,6 +149,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 @media (max-width:700px){.art-list{grid-template-columns:1fr}}
 .art-img{display:block;height:320px;margin:0 0 12px;background:var(--saltire-soft);border-radius:4px;box-shadow:0 0 0 1px var(--gold-hi);overflow:hidden}
 .art-img img{display:block;width:100%;height:100%;object-fit:contain}
+.art-list .art-cap{font-size:13px;color:var(--muted);font-style:italic;margin:-6px 0 10px}
 /* золотые акценты */
 :root{--gold-hi:#d9b04a;--gold-soft:#f6ecd3}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gold-soft:#2b2412}}
@@ -221,13 +222,17 @@ const ART=[
 
 /* файлы изображений, по порядку записей ART; null — изображения пока нет */
 const ARTIMG=["img/art/01-ravenna-mosaic.jpg","img/art/02-masaccio.jpg","img/art/03-rubens.jpg","img/art/04-caravaggio.jpg",null,"img/art/06-poulakis-icon.jpg","img/art/07-guercino.jpg","img/art/08-murillo.jpg","img/art/09-preti.jpg"];
+/* подписи под изображениями (по порядку записей ART); null — без подписи */
+const ARTCAP=[null,null,null,null,null,null,null,
+L("На изображении — копия картины.","The image shows a copy of the painting.","Στην εικόνα απεικονίζεται αντίγραφο του πίνακα."),
+L("На изображении — эскиз (бодзетто) «Святой Андрей».","The image shows a sketch (bozzetto), “Saint Andrew”.","Στην εικόνα απεικονίζεται προσχέδιο (bozzetto) «Άγιος Ανδρέας».")];
 
 let lang="ru";
 function render(){
   const t=UI[lang];document.documentElement.lang=lang;document.title=t.title;
   document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t[e.dataset.i]});
   document.getElementById("back").href="./#"+lang;
-  document.getElementById("artList").innerHTML=ART.map(([y,n,w,c],i)=>`<li>${ARTIMG[i]?`<a class="art-img" href="${ARTIMG[i]}" target="_blank" rel="noopener"><img src="${ARTIMG[i]}" alt="${esc(n[lang]+" — "+w[lang])}" loading="lazy"></a>`:""}<div class="ay">${esc(y)}</div><h3>${esc(n[lang])}</h3><p class="aw">${esc(w[lang])}</p><p>${esc(c[lang])}</p></li>`).join("");
+  document.getElementById("artList").innerHTML=ART.map(([y,n,w,c],i)=>`<li>${ARTIMG[i]?`<a class="art-img" href="${ARTIMG[i]}" target="_blank" rel="noopener"><img src="${ARTIMG[i]}" alt="${esc(n[lang]+" — "+w[lang])}" loading="lazy"></a>`:""}${ARTCAP[i]?`<p class="art-cap">${esc(ARTCAP[i][lang])}</p>`:""}<div class="ay">${esc(y)}</div><h3>${esc(n[lang])}</h3><p class="aw">${esc(w[lang])}</p><p>${esc(c[lang])}</p></li>`).join("");
   document.querySelectorAll(".lang").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
 }
 document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;try{localStorage.setItem("andr-lang",lang)}catch(e){}history.replaceState(null,"","#"+lang);render()}));
